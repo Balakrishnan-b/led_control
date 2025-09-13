@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MQTT LED Control</title>
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body>
+    <h2>Control LED with MQTT</h2>
+    <button onclick="sendMessage('ON')">Turn ON</button>
+    <button onclick="sendMessage('OFF')">Turn OFF</button>
+
+    <script>
+        const broker = 'wss://broker.hivemq.com:8000/mqtt';  // HiveMQ WebSocket URL
+        const client = mqtt.connect(broker);
+
+        const topic = 'pico/led';
+
+        client.on('connect', () => {
+            console.log('Connected to MQTT broker');
+        });
+
+        function sendMessage(message) {
+            console.log('Sending:', message);
+            client.publish(topic, message);
+        }
+    </script>
+</body>
+</html>
